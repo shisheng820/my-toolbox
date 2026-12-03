@@ -29,6 +29,10 @@ async function getRealDownloadUrl(entryUrl) {
 
 async function runSpeedTest(duration = 15) {
   try {
+    if (!/^\d+$/.test(String(duration)) || !Number.isSafeInteger(Number(duration)) || Number(duration) < 1) {
+      throw new Error('测速时长必须是正整数（秒）');
+    }
+    duration = Number(duration);
     console.log(chalk.yellow('🔍 正在获取王者荣耀 CDN 链接...'));
     const url = await getRealDownloadUrl(ENTRY_URL);
     console.log(chalk.green(`✅ 目标: ${url.substring(0, 60)}...`));
